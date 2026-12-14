@@ -8,6 +8,7 @@ import android.media.MediaPlayer
 import android.os.Bundle
 import android.provider.CallLog
 import android.provider.ContactsContract
+import android.provider.ContactsContract.CommonDataKinds.Phone as P
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -166,7 +167,6 @@ fun ContactsTab() {
     var tick by remember { mutableIntStateOf(0) }
     val all = remember(tick) {
         val out = mutableListOf<Ct>()
-        val P = ContactsContract.CommonDataKinds.Phone
         try {
             c.contentResolver.query(P.CONTENT_URI, arrayOf(P.DISPLAY_NAME, P.NUMBER, P.CONTACT_ID, ContactsContract.Contacts.STARRED), null, null, P.DISPLAY_NAME)
                 ?.use { while (it.moveToNext()) out += Ct(it.getString(0).orEmpty(), it.getString(1).orEmpty(), it.getLong(2), it.getInt(3) == 1) }
